@@ -28,15 +28,35 @@ services:
       db:
         condition: service_healthy
 
+  ml:
+    build: ./ml-service
+    environment:
+      MODEL_VERSION: ${MODEL_VERSION:-v1}
+      CORS_ORIGINS: "http://localhost:8080,http://localhost:5173"
+    ports:
+      - '8000:8000'
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
   web:
     build:
       context: ./campus-connect
       args:
         VITE_API_URL: http://localhost:3002
+        VITE_ML_URL: http://localhost:8000
     ports:
       - '8080:80'
     depends_on:
       - api
+      - ml
 
 volumes:
   db_data:

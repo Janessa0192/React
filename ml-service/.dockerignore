@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+tests
+models
+predictions.jsonl
+requirements-dev.txt
+pytest.ini
+Dockerfile
+k8s

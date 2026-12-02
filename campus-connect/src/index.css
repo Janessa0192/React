@@ -54,3 +54,21 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #1
     cursor: pointer;
     padding: 0;
 }
+
+
+.result {
+  margin-top: 16px;
+  max-width: 420px;
+}
+
+.bar {
+  background: #e5e7eb;
+  border-radius: 8px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: #2563eb;
+  height: 100%;
+}
