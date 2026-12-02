@@ -26,7 +26,9 @@ MODELS_DIR = Path(__file__).parent / 'models'
 ACTIVE_VERSION = os.getenv('MODEL_VERSION', 'v1')
 SHADOW_VERSION = os.getenv('SHADOW_VERSION', '')
 
-LOG_FILE = Path(os.getenv('PREDICTION_LOG', 'predictions.jsonl'))
+LOG_TARGET = os.getenv('PREDICTION_LOG', 'predictions.jsonl')  # A file name or the word 'stdout'
+LOG_TO_STDOUT = LOG_TARGET.lower() == 'stdout'
+LOG_FILE = Path(LOG_TARGET)
 
 DEFAULT_ORIGINS = 'http://localhost:5173,http://localhost:8080'
 
@@ -225,9 +227,10 @@ def log_predictions(rows, probs, shadow_probs, latency_ms):
         lines.append(json.dumps(record))
 
     with log_lock:
-
+     if LOG_TO_STDOUT:
+         print('\n'.join(lines), flush=True)  # The hosting platform collects stdout
+     else:
         with LOG_FILE.open('a', encoding='utf-8') as f:
-
             f.write('\n'.join(lines) + '\n')
 
 
