@@ -14,6 +14,7 @@ export default function Register() {
 
     async function handleSubmit(e) {
         e.preventDefault();
+        console.log("REGISTER VALUES:", { name, email, password });
         setError('');
         setSaving(true);
 
